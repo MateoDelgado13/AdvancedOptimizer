@@ -42,7 +42,9 @@ main{padding-top:12px}header{text-align:center}header h1{margin:14px 0 6px}heade
 <dt data-en="Entity limits">Límites de entidades</dt><dd data-en="Optional per-type, per-chunk limits, off by default. Protects players and can protect named entities and tamed animals.">Máximos opcionales por tipo y chunk, desactivados por defecto. Protege a los jugadores y permite proteger entidades con nombre y animales domesticados.</dd>
 <dt data-en="Monitoring">Monitorización</dt><dd data-en="TPS, MSPT, heap usage, players, loaded chunks and entities in the last batch.">TPS, MSPT, uso del heap, jugadores, chunks cargados y entidades del último lote.</dd>
 <dt data-en="Lag diagnostics">Diagnóstico de lag</dt><dd data-en="Configurable alerts and cooldowns for TPS/MSPT, memory, loaded chunks and entity build-up.">Avisos y tiempos de espera configurables para TPS/MSPT, memoria, chunks cargados y acumulación de entidades.</dd>
-<dt data-en="Custom messages">Mensajes personalizables</dt><dd data-en="English and Spanish, with MiniMessage, legacy codes, hex colours and gradients.">Inglés y español, con MiniMessage, códigos legacy, colores hexadecimales y gradientes.</dd></dl>
+<dt data-en="Custom messages">Mensajes personalizables</dt><dd data-en="English and Spanish, with MiniMessage, legacy codes, hex colours and gradients.">Inglés y español, con MiniMessage, códigos legacy, colores hexadecimales y gradientes.</dd><dt class="v102" hidden data-en="Protected items">Objetos protegidos</dt><dd class="v102" hidden data-en="Since 1.0.2: cleanup never deletes the materials in &lt;code&gt;clear-lag.protected-items&lt;/code&gt; (by default diamond, netherite, elytra, nether star, totems, beacons and shulker boxes).">Desde 1.0.2: la limpieza nunca borra los materiales de <code>clear-lag.protected-items</code> (por defecto diamante, netherite, élitros, estrella del Nether, tótems, faros y shulker boxes).</dd>
+<dt class="v102" hidden data-en="Countdown">Cuenta atrás</dt><dd class="v102" hidden data-en="Since 1.0.2: on the ActionBar or BossBar before a scheduled cleanup. Off by default.">Desde 1.0.2: en ActionBar o BossBar antes de la limpieza programada. Desactivada por defecto.</dd>
+</dl>
 
 <h2 id="comandos" data-en="Commands and permissions">Comandos y permisos</h2>
 <p data-en="Aliases: &lt;code&gt;/aoptimizer&lt;/code&gt; and &lt;code&gt;/ao&lt;/code&gt;.">Alias: <code>/aoptimizer</code> y <code>/ao</code>.</p><dl>
@@ -70,6 +72,17 @@ chunks:
       SKELETON: 16</pre>
 <p data-en="With limits on, the plugin may remove entities above the maximum. Test on a copy of your server first.">Con los límites activados, el plugin puede retirar entidades que superen el máximo. Pruébalo antes en una copia de tu servidor.</p>
 
+<p class="v102" hidden data-en="New 1.0.2 options, inside &lt;code&gt;clear-lag&lt;/code&gt;:">Opciones nuevas de la 1.0.2, dentro de <code>clear-lag</code>:</p>
+<pre class="v102" hidden>clear-lag:
+  protected-items:
+    - DIAMOND*
+    - NETHERITE_*
+    - ELYTRA
+  countdown:
+    enabled: true
+    type: actionbar # bossbar
+    seconds: 10
+    bossbar-color: RED</pre>
 <h2 id="compatibilidad" data-en="Compatibility">Compatibilidad</h2>
 <p data-en="Built for Paper from Minecraft 1.21 to 26.4.">Preparado para Paper desde Minecraft 1.21 hasta 26.4.</p>
 <ul><li data-en="Paper 1.21 to 1.21.11: Java 21">Paper 1.21 a 1.21.11: Java 21</li><li data-en="Paper 26.1 to 26.4: Java 25">Paper 26.1 a 26.4: Java 25</li></ul>
@@ -83,6 +96,7 @@ chunks:
 <p data-en="Found a bug? &lt;a href=https://github.com/MateoDelgado13/AdvancedOptimizer/issues&gt;Open an issue on GitHub&lt;/a&gt; with your Paper and Java versions.">¿Has encontrado un error? <a href="https://github.com/MateoDelgado13/AdvancedOptimizer/issues">Abre un aviso en GitHub</a> indicando tu versión de Paper y de Java.</p>
 <p data-en="Version 1.0.0: first release.">Versión 1.0.0: primera versión publicada.</p>
 <p class="v101" hidden data-en="Version 1.0.1: adds /ao restore.">Versión 1.0.1: añade /ao restore.</p>
+<p class="v102" hidden data-en="Version 1.0.2: protected items and configurable countdown.">Versión 1.0.2: objetos protegidos y cuenta atrás configurable.</p>
 </main><script>document.querySelector('.ticks').innerHTML='<i></i>'.repeat(40);document.querySelectorAll('dt code').forEach(c=>{const b=document.createElement('button');b.textContent='Copiar';b.onclick=()=>navigator.clipboard.writeText(c.textContent).then(()=>b.textContent='Copiado');c.after(b)})</script><script>
 const sel=document.getElementById('ver');
 function btn(){const o=sel.selectedOptions[0],b=document.getElementById('dl');b.href=o.value;b.textContent=(document.documentElement.lang=='en'?'Download version ':'Descargar versión ')+o.dataset.n+' (.jar)'}
@@ -97,6 +111,7 @@ for(const r of rs){if(r.draft||r.prerelease)continue;const j=r.assets.filter(a=>
 const names=[...v.keys()].sort((a,b)=>cmp(b,a));
 sel.replaceChildren(...names.map(n=>{const o=new Option(n,v.get(n));o.dataset.n=n;return o}));btn();
 if(cmp(names[0],'1.0.1')>=0)document.querySelectorAll('.v101').forEach(e=>e.hidden=false);
+if(cmp(names[0],'1.0.2')>=0)document.querySelectorAll('.v102').forEach(e=>e.hidden=false);
 
 });
 </script><script>
