@@ -28,6 +28,7 @@ dt button{margin-left:8px;font:inherit;font-size:.8rem;background:var(--card);co
 <p>Plugin configurable para Paper que monitoriza el rendimiento de tu servidor y gestiona las causas habituales de lag.</p>
 <div class="ticks" aria-hidden="true"></div>
 <a class="btn" href="AdvancedOptimizer_1_0_0.jar" download>Descargar versión 1.0.0 (.jar, 29 KB)</a>
+<p id="descargas" hidden></p>
 <p>Para Paper 1.21 o posterior. Creado por KaldorCloud.</p>
 
 <h2 id="funciones">Funciones</h2><dl>
@@ -75,4 +76,11 @@ chunks:
 <h2>Soporte y cambios</h2>
 <p>¿Has encontrado un error? <a href="https://github.com/MateoDelgado13/AdvancedOptimizer/issues">Abre un aviso en GitHub</a> indicando tu versión de Paper y de Java.</p>
 <p>Versión 1.0.0: primera versión publicada.</p>
-</main><script>document.querySelector('.ticks').innerHTML='<i></i>'.repeat(40);document.querySelectorAll('dt code').forEach(c=>{const b=document.createElement('button');b.textContent='Copiar';b.onclick=()=>navigator.clipboard.writeText(c.textContent).then(()=>b.textContent='Copiado');c.after(b)})</script></body></html>
+</main><script>document.querySelector('.ticks').innerHTML='<i></i>'.repeat(40);document.querySelectorAll('dt code').forEach(c=>{const b=document.createElement('button');b.textContent='Copiar';b.onclick=()=>navigator.clipboard.writeText(c.textContent).then(()=>b.textContent='Copiado');c.after(b)})</script><script>
+fetch('https://api.github.com/repos/MateoDelgado13/AdvancedOptimizer/releases?per_page=100').then(r=>r.ok?r.json():[]).then(rs=>{
+const jars=rs.filter(r=>!r.draft&&!r.prerelease).flatMap(r=>r.assets).filter(a=>a.name.endsWith('.jar'));
+if(!jars.length)return;
+const e=document.getElementById('descargas');e.textContent='Descargas: '+jars.reduce((s,a)=>s+a.download_count,0);e.hidden=false;
+document.querySelector('.btn').href=jars[0].browser_download_url;
+}).catch(()=>{})
+</script></body></html>
