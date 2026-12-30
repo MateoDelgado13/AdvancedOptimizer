@@ -22,6 +22,7 @@ pre{background:var(--card);border:1px solid var(--line);border-radius:4px;paddin
 details{border-bottom:1px solid var(--line);padding:10px 0}summary{font-weight:600;cursor:pointer}
 dt button{margin-left:8px;font:inherit;font-size:.8rem;background:var(--card);color:var(--fg);border:1px solid var(--line);border-radius:4px;cursor:pointer}
 [aria-pressed]{background:var(--card);color:var(--fg);border:1px solid var(--line);border-radius:4px;padding:6px 10px}[aria-pressed=true]{background:var(--go);color:var(--ongo)}
+select{font:inherit;padding:6px 10px;background:var(--card);color:var(--fg);border:1px solid var(--line);border-radius:4px}[hidden]{display:none!important}
 </style></head><body><main>
 <div style="text-align:right"><button id="es" aria-pressed="true">Español</button> <button id="en" aria-pressed="false">English</button></div>
 <nav><a href="#funciones" data-en="Features">Funciones</a><a href="#comandos" data-en="Commands">Comandos</a><a href="#instalar" data-en="Installation">Instalación</a><a href="#compatibilidad" data-en="Compatibility">Compatibilidad</a><a href="#faq" data-en="FAQ">Preguntas</a></nav>
@@ -29,7 +30,8 @@ dt button{margin-left:8px;font:inherit;font-size:.8rem;background:var(--card);co
 <h1>AdvancedOptimizer</h1>
 <p data-en="A configurable Paper plugin that monitors your server performance and handles common causes of lag.">Plugin configurable para Paper que monitoriza el rendimiento de tu servidor y gestiona las causas habituales de lag.</p>
 <div class="ticks" aria-hidden="true"></div>
-<a class="btn" data-en="Download version 1.0.0 (.jar, 29 KB)" href="AdvancedOptimizer_1_0_0.jar" download>Descargar versión 1.0.0 (.jar, 29 KB)</a>
+<p><label for="ver" data-en="Version:">Versión:</label> <select id="ver"><option value="AdvancedOptimizer_1_0_0.jar" data-n="1.0.0">1.0.0</option></select></p>
+<a class="btn" id="dl" href="AdvancedOptimizer_1_0_0.jar" download>Descargar versión 1.0.0 (.jar)</a>
 <p id="descargas" hidden></p>
 <p data-en="For Paper 1.21 or later.">Para Paper 1.21 o posterior.</p>
 
@@ -46,7 +48,8 @@ dt button{margin-left:8px;font:inherit;font-size:.8rem;background:var(--card);co
 <dt><code>/ao reload</code></dt><dd data-en="Reloads configuration and language and restarts intervals. &lt;code&gt;advancedoptimizer.reload&lt;/code&gt;">Recarga configuración e idioma y reinicia los intervalos. <code>advancedoptimizer.reload</code></dd>
 <dt><code>/ao status</code></dt><dd data-en="Shows current metrics and the last scan. &lt;code&gt;advancedoptimizer.status&lt;/code&gt;">Muestra las métricas actuales y el último análisis. <code>advancedoptimizer.status</code></dd>
 <dt><code>/ao scan</code></dt><dd data-en="Runs one scan batch. &lt;code&gt;advancedoptimizer.scan&lt;/code&gt;">Ejecuta un lote de análisis. <code>advancedoptimizer.scan</code></dd>
-<dt><code>/ao clearlag</code></dt><dd data-en="Clears items right away, even if scheduled cleanup is off. Respects minimum age, worlds and protected names. &lt;code&gt;advancedoptimizer.clearlag&lt;/code&gt;">Limpia objetos al momento, aunque la limpieza programada esté desactivada. Respeta edad mínima, mundos y nombres protegidos. <code>advancedoptimizer.clearlag</code></dd></dl>
+<dt><code>/ao clearlag</code></dt><dd data-en="Clears items right away, even if scheduled cleanup is off. Respects minimum age, worlds and protected names. &lt;code&gt;advancedoptimizer.clearlag&lt;/code&gt;">Limpia objetos al momento, aunque la limpieza programada esté desactivada. Respeta edad mínima, mundos y nombres protegidos. <code>advancedoptimizer.clearlag</code></dd><dt class="v101" hidden><code>/ao restore</code></dt><dd class="v101" hidden data-en="Since 1.0.1: brings back the items from the last cleanup if their chunk is loaded. Expires after 10 minutes by default and is lost on restart. &lt;code&gt;advancedoptimizer.restore&lt;/code&gt;">Desde 1.0.1: devuelve los objetos de la última limpieza si su chunk está cargado. Caduca a los 10 minutos por defecto y se pierde al reiniciar. <code>advancedoptimizer.restore</code></dd>
+</dl>
 <p data-en="Every command also needs &lt;code&gt;advancedoptimizer.use&lt;/code&gt;. &lt;code&gt;advancedoptimizer.alerts&lt;/code&gt; allows in-game alerts (the console always gets them). &lt;code&gt;advancedoptimizer.*&lt;/code&gt; grants everything. All default to operators.">Cada comando necesita además <code>advancedoptimizer.use</code>. <code>advancedoptimizer.alerts</code> permite recibir avisos en el juego (la consola siempre los recibe). <code>advancedoptimizer.*</code> concede todo. Todos vienen asignados a operadores.</p>
 
 <h2 id="instalar" data-en="Installation and configuration">Instalación y configuración</h2><ol>
@@ -78,12 +81,19 @@ chunks:
 <h2 data-en="Support and changes">Soporte y cambios</h2>
 <p data-en="Found a bug? &lt;a href=https://github.com/MateoDelgado13/AdvancedOptimizer/issues&gt;Open an issue on GitHub&lt;/a&gt; with your Paper and Java versions.">¿Has encontrado un error? <a href="https://github.com/MateoDelgado13/AdvancedOptimizer/issues">Abre un aviso en GitHub</a> indicando tu versión de Paper y de Java.</p>
 <p data-en="Version 1.0.0: first release.">Versión 1.0.0: primera versión publicada.</p>
+<p class="v101" hidden data-en="Version 1.0.1: adds /ao restore.">Versión 1.0.1: añade /ao restore.</p>
 </main><script>document.querySelector('.ticks').innerHTML='<i></i>'.repeat(40);document.querySelectorAll('dt code').forEach(c=>{const b=document.createElement('button');b.textContent='Copiar';b.onclick=()=>navigator.clipboard.writeText(c.textContent).then(()=>b.textContent='Copiado');c.after(b)})</script><script>
+const sel=document.getElementById('ver');
+function btn(){const o=sel.selectedOptions[0],b=document.getElementById('dl');b.href=o.value;b.textContent=(document.documentElement.lang=='en'?'Download version ':'Descargar versión ')+o.dataset.n+' (.jar)'}
+sel.onchange=btn;new MutationObserver(btn).observe(document.documentElement,{attributeFilter:['lang']});
 fetch('https://api.github.com/repos/MateoDelgado13/AdvancedOptimizer/releases?per_page=100').then(r=>r.ok?r.json():[]).then(rs=>{
-const jars=rs.filter(r=>!r.draft&&!r.prerelease).flatMap(r=>r.assets).filter(a=>a.name.endsWith('.jar'));
-if(!jars.length)return;
-const e=document.getElementById('descargas');e.dataset.n=jars.reduce((s,a)=>s+a.download_count,0);e.textContent=(document.documentElement.lang=='en'?'Downloads: ':'Descargas: ')+e.dataset.n;e.hidden=false;
-document.querySelector('.btn').href=jars[0].browser_download_url;
+const list=rs.filter(r=>!r.draft&&!r.prerelease).map(r=>({n:r.tag_name.replace(/^v/i,''),jars:r.assets.filter(a=>a.name.endsWith('.jar'))})).filter(r=>r.jars.length).sort((a,b)=>b.n.localeCompare(a.n,undefined,{numeric:true}));
+if(!list.length)return;
+const opts=list.map(r=>{const o=new Option(r.n,r.jars[0].browser_download_url);o.dataset.n=r.n;return o});
+if(!list.some(r=>r.n=='1.0.0')){const o=new Option('1.0.0','AdvancedOptimizer_1_0_0.jar');o.dataset.n='1.0.0';opts.push(o)}
+sel.replaceChildren(...opts);btn();
+if(list.some(r=>r.n.localeCompare('1.0.1',undefined,{numeric:true})>=0))document.querySelectorAll('.v101').forEach(e=>e.hidden=false);
+const e=document.getElementById('descargas');e.dataset.n=list.flatMap(r=>r.jars).reduce((s,a)=>s+a.download_count,0);e.textContent=(document.documentElement.lang=='en'?'Downloads: ':'Descargas: ')+e.dataset.n;e.hidden=false;
 }).catch(()=>{})
 </script><script>
 const $=i=>document.getElementById(i);let L='es';
